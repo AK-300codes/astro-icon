@@ -1,0 +1,51 @@
+{
+  "name": "@300codes/astro-icon",
+  "version": "1.0.0",
+  "description": "Vue icon component for Astro with SSR support",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "vite build",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write src"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "icons"
+  ],
+  "peerDependencies": {
+    "astro": "^4.0.0",
+    "vue": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "eslint": "^9.39.2",
+    "eslint-plugin-vue": "^10.7.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.0.0",
+    "vite": "^6.4.1",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
+    "vite-plugin-dts": "^4.5.4",
+    "vue": "^3.0.0"
+  },
+  "keywords": [
+    "astro",
+    "vue",
+    "icons",
+    "svg",
+    "ssr"
+  ],
+  "author": "Adam Kanigowski",
+  "license": "MIT"
+}

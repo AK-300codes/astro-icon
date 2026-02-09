@@ -33,6 +33,8 @@ const isServer = typeof window === 'undefined';
 const notFound = '<svg xmlns="http://www.w3.org/2000/svg" fill="#abc" viewBox="0 0 256 256"><path d="M48,48V208H80a8,8,0,0,1,0,16H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16ZM216,32H176a8,8,0,0,0,0,16h32V208H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32Z"></path></svg>'
 
 async function getSvgContent(name: string): Promise<string> {
+  const warnNotFound = () => console.warn(`[astro-icon] Icon "${name}" not found at ${props.iconPath}/${name}.svg`);
+
   if (isServer) {
     const path = await import('path');
     const fs = await import('fs/promises');
@@ -41,6 +43,7 @@ async function getSvgContent(name: string): Promise<string> {
       const filePath = path.join(process.cwd(), 'public', props.iconPath, `${name}.svg`);
       return await fs.readFile(filePath, 'utf8');
     } catch {
+      warnNotFound();
       return notFound;
     }
   } else {
@@ -49,6 +52,7 @@ async function getSvgContent(name: string): Promise<string> {
       if (res.ok) return await res.text();
       throw new Error();
     } catch {
+      warnNotFound();
       return notFound
     }
   }

@@ -3,7 +3,7 @@
   try {
     if (typeof document != "undefined") {
       var elementStyle = document.createElement("style");
-      elementStyle.appendChild(document.createTextNode("[data-v-aa19498a] svg {\n  width: 100%;\n  height: 100%;\n}"));
+      elementStyle.appendChild(document.createTextNode("[data-v-7a4df1eb] svg {\n  width: 100%;\n  height: 100%;\n}"));
       document.head.appendChild(elementStyle);
     }
   } catch (e) {
@@ -38,6 +38,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     const spanRef = ref(null);
     const isServer = typeof window === "undefined";
     async function getSvgContent(name) {
+      const warnNotFound = () => console.warn(`[astro-icon] Icon "${name}" not found at ${props.iconPath}/${name}.svg`);
       if (isServer) {
         const path = await import("path");
         const fs = await import("fs/promises");
@@ -45,6 +46,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
           const filePath = path.join(process.cwd(), "public", props.iconPath, `${name}.svg`);
           return await fs.readFile(filePath, "utf8");
         } catch {
+          warnNotFound();
           return notFound;
         }
       } else {
@@ -53,6 +55,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
           if (res.ok) return await res.text();
           throw new Error();
         } catch {
+          warnNotFound();
           return notFound;
         }
       }
@@ -91,7 +94,7 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const BaseIcon = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-aa19498a"]]);
+const BaseIcon = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-7a4df1eb"]]);
 export {
   BaseIcon
 };

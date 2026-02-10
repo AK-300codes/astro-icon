@@ -1,6 +1,6 @@
 {
   "name": "@300codes/astro-icon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Vue icon component for Astro with SSR support",
   "type": "module",
   "main": "./dist/index.js",
@@ -22,7 +22,7 @@
     "icons"
   ],
   "peerDependencies": {
-    "astro": "^4.0.0",
+    "astro": "^4.0.0 || ^5.0.0",
     "vue": "^3.0.0"
   },
   "devDependencies": {

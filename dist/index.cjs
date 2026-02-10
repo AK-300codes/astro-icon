@@ -3,7 +3,7 @@
   try {
     if (typeof document != "undefined") {
       var elementStyle = document.createElement("style");
-      elementStyle.appendChild(document.createTextNode("[data-v-7a4df1eb] svg {\n  width: 100%;\n  height: 100%;\n}"));
+      elementStyle.appendChild(document.createTextNode("[data-v-176a00cb] svg {\n  width: 100%;\n  height: 100%;\n}"));
       document.head.appendChild(elementStyle);
     }
   } catch (e) {
@@ -97,7 +97,7 @@
     }
     return target;
   };
-  const BaseIcon = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-7a4df1eb"]]);
+  const BaseIcon = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-176a00cb"]]);
   exports2.BaseIcon = BaseIcon;
   Object.defineProperty(exports2, Symbol.toStringTag, { value: "Module" });
 }));

@@ -10,7 +10,7 @@ npm install @300codes/astro-icon
 
 ### Requirements
 
-- Astro `^4.0.0`
+- Astro `^4.0.0` || `^5.0.0`
 - Vue `^3.0.0`
 - Tailwind CSS (for size utility classes)
 

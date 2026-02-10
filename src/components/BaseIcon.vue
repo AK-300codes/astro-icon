@@ -2,13 +2,13 @@
 import { computed, onMounted, onServerPrefetch, ref, watch } from 'vue';
 import type { IconSize } from '../types';
 
-interface Props {
+export interface BaseIconProps {
   name: string;
   iconPath?: string;
   size?: IconSize;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<BaseIconProps>(), {
   iconPath: '/icons',
   size: 'md',
 });

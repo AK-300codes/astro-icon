@@ -6,7 +6,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [vue(), dts({ tsconfigPath: './tsconfig.json' }), cssInjectedByJs()],
   build: {
-    minify: false,
     lib: {
       entry: './src/index.ts',
       name: 'BaseIcon',

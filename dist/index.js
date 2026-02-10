@@ -1,100 +1,66 @@
-(function() {
-  "use strict";
-  try {
-    if (typeof document != "undefined") {
-      var elementStyle = document.createElement("style");
-      elementStyle.appendChild(document.createTextNode("[data-v-176a00cb] svg {\n  width: 100%;\n  height: 100%;\n}"));
-      document.head.appendChild(elementStyle);
-    }
-  } catch (e) {
-    console.error("vite-plugin-css-injected-by-js", e);
-  }
-})();
-import { defineComponent, computed, ref, onServerPrefetch, watch, onMounted, openBlock, createElementBlock, normalizeClass } from "vue";
-const _hoisted_1 = ["innerHTML"];
-const notFound = '<svg xmlns="http://www.w3.org/2000/svg" fill="#abc" viewBox="0 0 256 256"><path d="M48,48V208H80a8,8,0,0,1,0,16H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16ZM216,32H176a8,8,0,0,0,0,16h32V208H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32Z"></path></svg>';
-const _sfc_main = /* @__PURE__ */ defineComponent({
+(function(){"use strict";try{if(typeof document<"u"){var e=document.createElement("style");e.appendChild(document.createTextNode("[data-v-176a00cb] svg{width:100%;height:100%}")),document.head.appendChild(e)}}catch(t){console.error("vite-plugin-css-injected-by-js",t)}})();
+import { defineComponent as m, computed as v, ref as u, onServerPrefetch as d, watch as _, onMounted as g, openBlock as x, createElementBlock as y, normalizeClass as H } from "vue";
+const M = ["innerHTML"], f = '<svg xmlns="http://www.w3.org/2000/svg" fill="#abc" viewBox="0 0 256 256"><path d="M48,48V208H80a8,8,0,0,1,0,16H40a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16ZM216,32H176a8,8,0,0,0,0,16h32V208H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32Z"></path></svg>', P = /* @__PURE__ */ m({
   __name: "BaseIcon",
   props: {
     name: {},
     iconPath: { default: "/icons" },
     size: { default: "md" }
   },
-  setup(__props) {
-    const props = __props;
-    const sizeClasses = {
+  setup(a) {
+    const t = a, o = {
       "2xs": "w-3 min-w-3 h-3",
-      "xs": "w-4 min-w-4 h-4",
-      "sm": "w-5 min-w-5 h-5",
-      "md": "w-6 min-w-6 h-6",
-      "lg": "w-8 min-w-8 h-8",
-      "xl": "w-10 min-w-10 h-10",
+      xs: "w-4 min-w-4 h-4",
+      sm: "w-5 min-w-5 h-5",
+      md: "w-6 min-w-6 h-6",
+      lg: "w-8 min-w-8 h-8",
+      xl: "w-10 min-w-10 h-10",
       "2xl": "w-12 min-w-12 h-12",
       "3xl": "w-16 min-w-16 h-16",
-      "auto": ""
-    };
-    const iconClasses = computed(() => sizeClasses[props.size]);
-    const svgHtml = ref("");
-    const spanRef = ref(null);
-    const isServer = typeof window === "undefined";
-    async function getSvgContent(name) {
-      const warnNotFound = () => console.warn(`[astro-icon] Icon "${name}" not found at ${props.iconPath}/${name}.svg`);
-      if (isServer) {
-        const path = await import("path");
-        const fs = await import("fs/promises");
+      auto: ""
+    }, c = v(() => o[t.size]), e = u(""), l = u(null), w = typeof window > "u";
+    async function i(n) {
+      const r = () => console.warn(`[astro-icon] Icon "${n}" not found at ${t.iconPath}/${n}.svg`);
+      if (w) {
+        const s = await import("path"), h = await import("fs/promises");
         try {
-          const filePath = path.join(process.cwd(), "public", props.iconPath, `${name}.svg`);
-          return await fs.readFile(filePath, "utf8");
+          const p = s.join(process.cwd(), "public", t.iconPath, `${n}.svg`);
+          return await h.readFile(p, "utf8");
         } catch {
-          warnNotFound();
-          return notFound;
+          return r(), f;
         }
-      } else {
+      } else
         try {
-          const res = await fetch(`${props.iconPath}/${name}.svg`);
-          if (res.ok) return await res.text();
+          const s = await fetch(`${t.iconPath}/${n}.svg`);
+          if (s.ok) return await s.text();
           throw new Error();
         } catch {
-          warnNotFound();
-          return notFound;
+          return r(), f;
         }
-      }
     }
-    if (isServer) {
-      onServerPrefetch(async () => {
-        svgHtml.value = await getSvgContent(props.name);
-      });
-    }
-    watch(
-      () => props.name,
-      async (newName) => {
-        svgHtml.value = await getSvgContent(newName);
+    return w && d(async () => {
+      e.value = await i(t.name);
+    }), _(
+      () => t.name,
+      async (n) => {
+        e.value = await i(n);
       }
-    );
-    onMounted(async () => {
-      var _a;
-      if (!((_a = spanRef.value) == null ? void 0 : _a.innerHTML.length)) {
-        svgHtml.value = await getSvgContent(props.name);
-      }
-    });
-    return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("span", {
-        ref_key: "spanRef",
-        ref: spanRef,
-        class: normalizeClass(["inline-flex justify-content align-center", iconClasses.value]),
-        innerHTML: svgHtml.value
-      }, null, 10, _hoisted_1);
-    };
+    ), g(async () => {
+      var n;
+      (n = l.value) != null && n.innerHTML.length || (e.value = await i(t.name));
+    }), (n, r) => (x(), y("span", {
+      ref_key: "spanRef",
+      ref: l,
+      class: H(["inline-flex justify-content align-center", c.value]),
+      innerHTML: e.value
+    }, null, 10, M));
   }
-});
-const _export_sfc = (sfc, props) => {
-  const target = sfc.__vccOpts || sfc;
-  for (const [key, val] of props) {
-    target[key] = val;
-  }
-  return target;
-};
-const BaseIcon = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-176a00cb"]]);
+}), $ = (a, t) => {
+  const o = a.__vccOpts || a;
+  for (const [c, e] of t)
+    o[c] = e;
+  return o;
+}, B = /* @__PURE__ */ $(P, [["__scopeId", "data-v-176a00cb"]]);
 export {
-  BaseIcon
+  B as BaseIcon
 };
